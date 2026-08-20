@@ -1,4 +1,7 @@
 node_modules/
-src-tauri/target/
+frontend/node_modules/
+frontend/bindings/
+bin/
+*.syso
 *.log
 .DS_Store

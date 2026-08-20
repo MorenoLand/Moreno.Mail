@@ -1,0 +1,23 @@
+version: '3'
+
+vars:
+  APP_NAME: MorenoMail
+
+tasks:
+  build:
+    summary: Builds the production Windows application
+    cmds:
+      - go mod tidy
+      - wails3 generate syso -arch amd64 -icon build/windows/icon.ico -manifest build/windows/wails.exe.manifest -info build/windows/info.json -out wails_windows_amd64.syso
+      - go build -tags production -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui" -o "bin/{{.APP_NAME}}.exe" .
+      - powershell -NoProfile -Command "Remove-Item -LiteralPath 'wails_windows_amd64.syso' -Force -ErrorAction SilentlyContinue"
+
+  run:
+    summary: Runs the application
+    cmds:
+      - go run .
+
+  dev:
+    summary: Runs the Wails development workflow
+    cmds:
+      - wails3 dev -config ./build/config.yml -port 9245

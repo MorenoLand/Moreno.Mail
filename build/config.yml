@@ -1,0 +1,33 @@
+version: '3'
+
+info:
+  companyName: "MorenoLand"
+  productName: "Moreno Mail"
+  productIdentifier: "land.moreno.mail"
+  description: "A lightweight desktop client for Moreno Mail."
+  copyright: "Copyright (c) 2026 MorenoLand"
+  comments: "Moreno Mail desktop client"
+  version: "1.0.0"
+
+dev_mode:
+  root_path: .
+  log_level: warn
+  debounce: 1000
+  ignore:
+    dir:
+      - .git
+      - node_modules
+      - bin
+    file:
+      - .DS_Store
+      - .gitignore
+      - "*_test.go"
+    watched_extension:
+      - "*.go"
+      - "*.js"
+    git_ignore: true
+  executes:
+    - cmd: wails3 build DEV=true
+      type: blocking
+    - cmd: wails3 task run
+      type: primary

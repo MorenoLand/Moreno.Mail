@@ -1,0 +1,9 @@
+{
+  "name": "moreno-mail-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.html','dist/index.html')\"",
+    "dev": "node -e \"const http=require('http'),fs=require('fs'),port=Number(process.env.WAILS_VITE_PORT||9245);http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html'});res.end(fs.readFileSync('index.html'))}).listen(port)\""
+  }
+}
