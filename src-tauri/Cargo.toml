@@ -1,0 +1,35 @@
+[package]
+name = "moreno-mail-tauri"
+version = "1.0.0"
+description = "Moreno Mail Desktop Client"
+authors = ["Denveous"]
+edition = "2021"
+
+[lib]
+name = "moreno_mail_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "devtools"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+adblock = "0.9"
+rmp = "=0.8.14"
+minreq = { version = "2", features = ["https"] }
+url = "2"
+winreg = "0.52"
+windows-sys = { version = "0.59", features = ["Win32_System_Threading", "Win32_Foundation", "Win32_Security"] }
+
+[[bin]]
+name = "moreno-mail"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
