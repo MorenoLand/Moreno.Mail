@@ -17,6 +17,7 @@ Moreno Mail is a lightweight Windows desktop shell for Moreno Mail, implemented 
 - Windows with the WebView2 runtime installed.
 - Go 1.26.4 or newer.
 - Wails 3 beta 11 (`wails3` on `PATH`) for the Windows build workflow.
+- UPX 5.x (`upx` on `PATH`) for production executable compression.
 
 The Windows shell preserves the original application's `--ignore-certificate-errors` WebView argument for compatibility with the existing deployment. Use trusted mail endpoints and understand the security implications before changing the configured URL.
 
@@ -31,7 +32,7 @@ go mod tidy
 wails3 build
 ```
 
-The production executable is written to `bin/MorenoMail.exe`. For a development run:
+The production executable is written to `bin/MorenoMail.exe`; the production Taskfile strips symbols and compresses it with UPX using `--best --lzma`. For a development run:
 
 ```powershell
 wails3 dev -config ./build/config.yml -port 9245

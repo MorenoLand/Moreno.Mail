@@ -11,6 +11,8 @@ tasks:
       - wails3 generate syso -arch amd64 -icon build/windows/icon.ico -manifest build/windows/wails.exe.manifest -info build/windows/info.json -out wails_windows_amd64.syso
       - go build -tags production -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui" -o "bin/{{.APP_NAME}}.exe" .
       - powershell -NoProfile -Command "Remove-Item -LiteralPath 'wails_windows_amd64.syso' -Force -ErrorAction SilentlyContinue"
+      - powershell -NoProfile -Command "Get-Command upx -ErrorAction Stop | Out-Null"
+      - upx --best --lzma --no-color --no-progress "bin/{{.APP_NAME}}.exe"
 
   run:
     summary: Runs the application
