@@ -39,12 +39,12 @@ if(window.top!==window||!document.body||document.documentElement.dataset.morenoM
 document.documentElement.dataset.morenoMailBooted='1';
 var style=document.createElement('style');
 style.id='mm-style';
-style.textContent='div.header,div#layout-menu,#topnav{-webkit-app-region:drag;app-region:drag}div.header button,div.header a,div.header input,div.header select,div.header textarea,div#layout-menu button,div#layout-menu a,div#layout-menu input,div#layout-menu select,div#layout-menu textarea,#topnav button,#topnav a,#topnav input,#topnav select,#topnav textarea{-webkit-app-region:no-drag;app-region:no-drag}body{-webkit-user-select:none;user-select:none}';
+style.textContent='div.header,div#layout-menu,#topnav{-webkit-app-region:drag;app-region:drag}div.header button,div.header a,div.header input,div.header select,div.header textarea,div#layout-menu button,div#layout-menu a,div#layout-menu input,div#layout-menu select,div#layout-menu textarea,#topnav button,#topnav a,#topnav input,#topnav select,#topnav textarea{-webkit-app-region:no-drag;app-region:no-drag}body{-webkit-user-select:none;user-select:none}#mm-close{position:fixed;top:8px;right:8px;width:28px;height:28px;background:none;border:none;color:#fff;font:16px system-ui,sans-serif;line-height:28px;text-align:center;cursor:pointer;display:none}#mm-close:hover{background:rgba(220,50,50,.8)}';
 (document.head||document.documentElement).appendChild(style);
 var closeBtn=document.createElement('div');
 closeBtn.id='mm-close';
 closeBtn.textContent='×';
-closeBtn.style.cssText='position:fixed;top:0;right:0;width:32px;height:32px;line-height:30px;text-align:center;color:#fff;background:#d33;font:24px Arial,sans-serif;z-index:2147483647;cursor:pointer;display:none;-webkit-app-region:no-drag;app-region:no-drag';
+closeBtn.style.cssText='z-index:2147483647;-webkit-app-region:no-drag;app-region:no-drag';
 closeBtn.onclick=function(e){e.preventDefault();e.stopPropagation();call('quit_app');};
 document.body.appendChild(closeBtn);
 function checkLogin(){
@@ -188,7 +188,7 @@ func main() {
 		JS:                  strings.ReplaceAll(pageScript, "__MORENO_AUTO_TITLE__", strconv.FormatBool(cfg.autoTitle)),
 		Frameless:           true,
 		InitialPosition:     application.WindowCentered,
-		Windows:             application.WindowsWindow{DisableFramelessWindowDecorations: true},
+		Windows:             application.WindowsWindow{DisableFramelessWindowDecorations: false},
 		MaximiseButtonState: application.ButtonHidden,
 		DevToolsEnabled:     true,
 	})
