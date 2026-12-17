@@ -94,5 +94,5 @@ func openExternal(value string) {
 	if value == "" {
 		return
 	}
-	_ = exec.Command("cmd", "/c", "start", "", value).Start()
+	_ = exec.Command("rundll32", "url.dll,FileProtocolHandler", value).Start()
 }
