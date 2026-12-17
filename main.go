@@ -37,10 +37,15 @@ setTimeout(ready,50);
 function external(href){
 try{
 var u=new URL(href,location.href);
-if((u.protocol==='http:'||u.protocol==='https:')&&u.host!==location.host){call('open_external',{url:u.href});return true;}
+if((u.protocol==='http:'||u.protocol==='https:')&&u.host!==location.host){if(window.top===window)call('open_external',{url:u.href});else window.top.postMessage({mmOpen:u.href},'*');return true;}
 }catch(err){}
 return false;
 }
+if(window.top===window)window.addEventListener('message',function(e){
+var d=e.data;
+if(!d||typeof d.mmOpen!=='string')return;
+try{var u=new URL(d.mmOpen);if(u.protocol==='http:'||u.protocol==='https:')call('open_external',{url:u.href});}catch(err){}
+});
 document.addEventListener('click',function(e){
 var a=e.target&&e.target.closest?e.target.closest('a[href],area[href]'):null;
 if(a&&external(a.href)){e.preventDefault();e.stopPropagation();}
